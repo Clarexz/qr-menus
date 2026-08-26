@@ -1,5 +1,6 @@
 import { getMenu } from "@/lib/menu";
 import DashboardSidebar from "@/components/DashboardSidebar";
+import { ToastProvider } from "@/components/Toast";
 
 export const dynamic = "force-dynamic";
 
@@ -11,11 +12,13 @@ export default async function DashboardLayout({
   const menu = await getMenu();
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream md:flex-row md:items-start">
-      <DashboardSidebar businessName={menu.business.name} />
-      <div className="flex-1 min-w-0">
-        {children}
+    <ToastProvider>
+      <div className="flex min-h-screen flex-col bg-cream md:flex-row md:items-start">
+        <DashboardSidebar businessName={menu.business.name} />
+        <div className="flex-1 min-w-0">
+          {children}
+        </div>
       </div>
-    </div>
+    </ToastProvider>
   );
 }
