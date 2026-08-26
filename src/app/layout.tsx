@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Fraunces, Work_Sans } from "next/font/google";
+import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
-  axes: ["opsz", "SOFT", "WONK"],
+  display: "swap",
 });
-const workSans = Work_Sans({
+
+const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Casa Milpa",
-  description: "Menú digital de Casa Milpa",
+  title: "Menú digital",
+  description: "Menú digital con código QR",
 };
 
 export default function RootLayout({
@@ -24,7 +26,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${fraunces.variable} ${workSans.variable} antialiased`}>
+      <body
+        className={`${fraunces.variable} ${dmSans.variable} antialiased`}
+      >
         {children}
       </body>
     </html>

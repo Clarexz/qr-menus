@@ -9,6 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // ——— Tokens originales del sistema de diseño (usados por dashboard) ———
         cream: "var(--milpa-cream)",
         card: "var(--milpa-card)",
         ink: "var(--milpa-ink)",
@@ -19,6 +20,13 @@ const config: Config = {
         },
         olive: "var(--milpa-olive)",
         line: "var(--milpa-line)",
+
+        // ——— Tokens nuevos para /menu público ———
+        surface: "#faf9f7",
+        "ink-muted": "#78716c",
+        separator: "#e7e5e0",
+        "brand-primary": "var(--brand-primary)",
+        "brand-accent": "var(--brand-accent)",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],

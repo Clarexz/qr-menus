@@ -1,8 +1,12 @@
 {
   "business": {
     "name": "Casa Milpa",
+    "tagline": "Cocina mexicana de raíz",
+    "cuisineType": "Mexicana · Cocina de temporada",
     "logoUrl": "",
-    "primaryColor": "#9C4221"
+    "coverImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=80",
+    "primaryColor": "#9C4221",
+    "accentColor": "#5b6b3f"
   },
   "categories": [
     {
@@ -15,7 +19,10 @@
           "description": "Aguacate martajado con jitomate, cebolla morada, cilantro y un toque de serrano. Se sirve con totopos recién fritos.",
           "price": 145,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": [
+            "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80"
+          ]
         },
         {
           "id": "item-esquites",
@@ -23,7 +30,8 @@
           "description": "Elote desgranado en caldillo de epazote, mayonesa, queso cotija y chile piquín al gusto.",
           "price": 95,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-queso-fundido",
@@ -31,7 +39,8 @@
           "description": "Mezcla de quesos gratinados con chorizo artesanal, servido con tortillas de maíz hechas a mano.",
           "price": 165,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-tostadas-atun",
@@ -39,9 +48,11 @@
           "description": "Atún sellado, aguacate, pepino y aderezo de chipotle sobre tostada de maíz azul.",
           "price": 175,
           "available": false,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         }
-      ]
+      ],
+      "available": true
     },
     {
       "id": "cat-antojitos",
@@ -53,7 +64,11 @@
           "description": "Orden de tres tacos con trompo marinado en adobo, piña asada, cebolla y cilantro.",
           "price": 135,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": [
+            "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=80"
+          ]
         },
         {
           "id": "item-tacos-suadero",
@@ -61,7 +76,8 @@
           "description": "Orden de tres tacos de suadero confitado, con salsa verde tatemada.",
           "price": 130,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-sope-tinga",
@@ -69,7 +85,8 @@
           "description": "Dos sopes de masa gruesa con tinga de pollo, frijol refrito, lechuga y crema.",
           "price": 120,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-quesadillas-flor",
@@ -77,7 +94,8 @@
           "description": "Tortilla hecha a mano rellena de flor de calabaza y queso Oaxaca, con salsa martajada.",
           "price": 110,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         }
       ]
     },
@@ -91,7 +109,10 @@
           "description": "Pechuga de pollo bañada en mole negro oaxaqueño, arroz rojo y ajonjolí tostado.",
           "price": 245,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": [
+            "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80"
+          ]
         },
         {
           "id": "item-costillas",
@@ -99,7 +120,10 @@
           "description": "Costillas de cerdo braseadas por seis horas, glaseadas en salsa de tamarindo y chile guajillo.",
           "price": 285,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": [
+            "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80"
+          ]
         },
         {
           "id": "item-pescado-zarandeado",
@@ -107,7 +131,8 @@
           "description": "Filete de pescado del día marinado en achiote y adobo, asado al carbón. Se sirve con tortillas y salsa de chiltepín.",
           "price": 265,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-chile-relleno",
@@ -115,7 +140,8 @@
           "description": "Chile poblano relleno de picadillo de res y pasas, capeado, en caldillo de jitomate.",
           "price": 195,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         }
       ]
     },
@@ -129,7 +155,8 @@
           "description": "Receta de la abuela, con caramelo oscuro y un toque de canela.",
           "price": 85,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-pastel-tres-leches",
@@ -137,7 +164,8 @@
           "description": "Bizcocho esponjoso bañado en tres leches, con crema batida y canela.",
           "price": 90,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-churros",
@@ -145,7 +173,8 @@
           "description": "Cinco churros espolvoreados con azúcar y canela, con cajeta para acompañar.",
           "price": 80,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         }
       ]
     },
@@ -159,7 +188,8 @@
           "description": "Preparada en casa, poco dulce.",
           "price": 45,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-agua-horchata",
@@ -167,7 +197,8 @@
           "description": "Con canela molida al momento.",
           "price": 45,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-michelada",
@@ -175,7 +206,8 @@
           "description": "Cerveza clara, limón, salsa inglesa y sal de gusano en el borde.",
           "price": 95,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": []
         },
         {
           "id": "item-mezcal",
@@ -183,7 +215,10 @@
           "description": "Servido con rodajas de naranja y sal de gusano.",
           "price": 120,
           "available": true,
-          "imageUrl": ""
+          "imageUrl": "",
+          "images": [
+            "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=800&q=80"
+          ]
         }
       ]
     }

@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  /* ——— Tokens del sistema de diseño existente (dashboard, layout) ——— */
   --milpa-cream: #fbf3e7;
   --milpa-card: #fffaf2;
   --milpa-ink: #2a1f1a;
@@ -11,6 +12,16 @@
   --milpa-terracotta-dark: #7a3219;
   --milpa-olive: #5b6b3f;
   --milpa-line: #e7d9c4;
+
+  /* ——— Tokens nuevos para /menu público ——— */
+  --surface: #faf9f7;
+  --ink: #1c1917;
+  --ink-muted: #78716c;
+  --separator: #e7e5e0;
+
+  /* Brand tokens: sobreescritos inline por cada página de menú */
+  --brand-primary: #7c2400;
+  --brand-accent: #c97d2e;
 }
 
 body {
@@ -19,11 +30,39 @@ body {
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
 }
 
+/* Quitar tap highlight en mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reset del elemento <dialog> nativo */
+dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+}
+
 @layer utilities {
   .font-display {
     font-family: var(--font-display), Georgia, serif;
   }
+
   .text-balance {
     text-wrap: balance;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }

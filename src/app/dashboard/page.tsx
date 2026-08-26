@@ -1,238 +1,221 @@
+import Link from "next/link";
 import { getMenu } from "@/lib/menu";
-import { createItemAction, deleteItemAction, updateItemAction } from "./actions";
+import { getMockAnalytics } from "@/lib/analytics";
+import { getMenuUrl } from "@/lib/site";
+import QrCard from "@/components/QrCard";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
   const menu = await getMenu();
+  const url = await getMenuUrl();
+  const analytics = getMockAnalytics();
+
+  const totalItems = menu.categories.reduce((acc, cat) => acc + cat.items.length, 0);
+  const availableItems = menu.categories.reduce(
+    (acc, cat) => acc + cat.items.filter((i) => i.available).length,
+    0
+  );
+  const activeCategories = menu.categories.filter((c) => c.available !== false).length;
+  const maxWeeklyViews = Math.max(...analytics.weeklyViews.map((d) => d.views));
 
   return (
-    <main className="min-h-screen bg-cream pb-24">
-      <header className="border-b border-line px-6 pb-6 pt-10 sm:px-10 sm:pt-14">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-soft">
-          Dashboard
-        </p>
-        <div className="flex flex-wrap items-start justify-between gap-3">
+    <main className="min-h-screen pb-24">
+      {/* Header Superior */}
+      <header className="border-b border-line bg-card/50 px-6 pb-6 pt-8 sm:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-olive">
+              Inicio · Resumen Ejecutivo
+            </p>
+            <h1 className="mt-1 font-display text-3xl font-bold text-ink sm:text-4xl">
               {menu.business.name}
             </h1>
             <p className="mt-1 text-sm text-ink-soft">
-              Edita el menú aquí. Los cambios se reflejan de inmediato en{" "}
-              <a href="/menu" className="underline decoration-terracotta underline-offset-2">
-                /menu
-              </a>
-              .
+              {menu.business.tagline || "Panel de control en tiempo real del menú digital"}
             </p>
           </div>
 
-          <div className="mt-2 flex shrink-0 gap-2">
-            <a
-              href="/dashboard/analytics"
-              className="rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink-soft transition-colors hover:border-terracotta hover:text-terracotta"
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href="/dashboard/menu"
+              className="flex items-center gap-2 rounded-xl bg-terracotta px-4 py-2.5 text-sm font-semibold text-cream shadow-sm transition-colors hover:bg-terracotta-dark"
             >
-              Analíticas
-            </a>
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              Editar Menú
+            </Link>
             <a
-              href="/dashboard/qr"
-              className="rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink-soft transition-colors hover:border-terracotta hover:text-terracotta"
+              href="/menu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-xl border border-line bg-card px-4 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:border-terracotta hover:text-terracotta"
             >
-              Ver código QR
+              Ver Menú ↗
             </a>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-4xl px-4 pt-8 sm:px-8">
-        <section className="mb-12">
-          <h2 className="mb-3 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.15em] text-olive">
-            Agregar elemento
-            <span className="h-px flex-1 bg-line" />
-          </h2>
-
-          <form
-            action={createItemAction}
-            className="grid grid-cols-1 gap-3 rounded-2xl border border-dashed border-line bg-card p-4 sm:grid-cols-2 sm:p-5"
-          >
-            <label className="text-xs font-medium text-ink-soft sm:col-span-2">
-              Nombre
-              <input
-                name="name"
-                required
-                className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
-              />
-            </label>
-
-            <label className="text-xs font-medium text-ink-soft sm:col-span-2">
-              Descripción
-              <textarea
-                name="description"
-                rows={2}
-                className="mt-1 w-full resize-none rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
-              />
-            </label>
-
-            <label className="text-xs font-medium text-ink-soft">
-              Precio (MXN)
-              <input
-                name="price"
-                type="number"
-                min={0}
-                step="1"
-                required
-                className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
-              />
-            </label>
-
-            <label className="text-xs font-medium text-ink-soft">
-              Categoría
-              <select
-                name="categoryId"
-                defaultValue={menu.categories[0]?.id}
-                className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
-              >
-                {menu.categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex items-center gap-2 text-xs font-medium text-ink-soft sm:col-span-2">
-              <input
-                type="checkbox"
-                name="available"
-                defaultChecked
-                className="h-4 w-4 rounded border-line accent-terracotta"
-              />
-              Disponible
-            </label>
-
-            <button
-              type="submit"
-              className="rounded-lg bg-terracotta px-4 py-2 text-sm font-semibold text-cream transition-colors hover:bg-terracotta-dark sm:col-span-2"
-            >
-              Agregar
-            </button>
-          </form>
+      <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-8 space-y-8">
+        {/* 1. SECCIÓN PRINCIPAL: Código QR y Enlace Directo */}
+        <section>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-olive">
+              <svg className="h-4 w-4 text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+              </svg>
+              Acceso Rápido · Código QR
+            </h2>
+          </div>
+          <QrCard url={url} businessName={menu.business.name} />
         </section>
 
-        {menu.categories.map((category) => (
-          <details key={category.id} open className="group mb-10">
-            <summary className="mb-3 flex cursor-pointer list-none items-center gap-3 text-sm font-semibold uppercase tracking-[0.15em] text-olive [&::-webkit-details-marker]:hidden">
-              <svg
-                aria-hidden
-                viewBox="0 0 20 20"
-                className="h-3.5 w-3.5 shrink-0 fill-none stroke-current stroke-[2.5] transition-transform group-open:rotate-90"
-              >
-                <path d="M7 4l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+        {/* 2. SECCIÓN: Analíticas "At a Glance" */}
+        <section>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-olive">
+              <svg className="h-4 w-4 text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
               </svg>
-              {category.name}
-              <span className="text-ink-soft normal-case tracking-normal">
-                ({category.items.length})
-              </span>
-              <span className="h-px flex-1 bg-line" />
-            </summary>
+              Métricas Clave · At a Glance
+            </h2>
+            <Link
+              href="/dashboard/analytics"
+              className="text-xs font-semibold text-terracotta hover:underline"
+            >
+              Ver reporte completo →
+            </Link>
+          </div>
 
-            <div className="space-y-3">
-              {category.items.map((item) => (
-                <form
-                  key={item.id}
-                  action={updateItemAction}
-                  className="rounded-2xl border border-line bg-card p-4 sm:p-5"
-                >
-                  <input type="hidden" name="categoryId" value={category.id} />
-                  <input type="hidden" name="itemId" value={item.id} />
-
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-4">
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <label className="text-xs font-medium text-ink-soft sm:col-span-2">
-                        Nombre
-                        <input
-                          name="name"
-                          defaultValue={item.name}
-                          required
-                          className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
-                        />
-                      </label>
-
-                      <label className="text-xs font-medium text-ink-soft sm:col-span-2">
-                        Descripción
-                        <textarea
-                          name="description"
-                          defaultValue={item.description}
-                          rows={2}
-                          className="mt-1 w-full resize-none rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
-                        />
-                      </label>
-
-                      <label className="text-xs font-medium text-ink-soft">
-                        Precio (MXN)
-                        <input
-                          name="price"
-                          type="number"
-                          min={0}
-                          step="1"
-                          defaultValue={item.price}
-                          required
-                          className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
-                        />
-                      </label>
-
-                      <label className="text-xs font-medium text-ink-soft">
-                        Categoría
-                        <select
-                          name="targetCategoryId"
-                          defaultValue={category.id}
-                          className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
-                        >
-                          {menu.categories.map((c) => (
-                            <option key={c.id} value={c.id}>
-                              {c.name}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-
-                      <label className="flex items-center gap-2 text-xs font-medium text-ink-soft sm:col-span-2">
-                        <input
-                          type="checkbox"
-                          name="available"
-                          defaultChecked={item.available}
-                          className="h-4 w-4 rounded border-line accent-terracotta"
-                        />
-                        Disponible
-                      </label>
-                    </div>
-
-                    <div className="flex gap-2 sm:flex-col">
-                      <button
-                        type="submit"
-                        className="flex-1 rounded-lg bg-terracotta px-4 py-2 text-sm font-semibold text-cream transition-colors hover:bg-terracotta-dark sm:flex-none"
-                      >
-                        Guardar
-                      </button>
-                      <button
-                        type="submit"
-                        formAction={deleteItemAction}
-                        className="flex-1 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink-soft transition-colors hover:border-terracotta hover:text-terracotta sm:flex-none"
-                      >
-                        Eliminar
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              ))}
-
-              {category.items.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-sm text-ink-soft">
-                  Sin elementos en esta categoría todavía.
-                </p>
-              ) : null}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            <div className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-olive">
+                Escaneos
+              </p>
+              <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink">
+                {analytics.totalScans}
+              </p>
+              <p className="mt-1 text-[11px] text-ink-soft">Últimos 7 días</p>
             </div>
-          </details>
-        ))}
+
+            <div className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-olive">
+                Visitantes
+              </p>
+              <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink">
+                {analytics.uniqueVisitors}
+              </p>
+              <p className="mt-1 text-[11px] text-ink-soft">Usuarios únicos</p>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-olive">
+                Tiempo Medio
+              </p>
+              <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink">
+                {analytics.avgTimeOnMenu}
+              </p>
+              <p className="mt-1 text-[11px] text-ink-soft">En el menú</p>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-olive">
+                Carta Activa
+              </p>
+              <p className="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink">
+                {availableItems} <span className="text-sm font-normal text-ink-soft">/ {totalItems} platillos</span>
+              </p>
+              <p className="mt-1 text-[11px] text-ink-soft">{activeCategories} de {menu.categories.length} categorías activas</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. SECCIÓN: Resumen Gráfico y Platillos Populares */}
+        <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* Gráfico de barras semanal */}
+          <div className="rounded-2xl border border-line bg-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-olive">
+                  Escaneos por Día
+                </h3>
+                <span className="text-xs text-ink-soft">Esta semana</span>
+              </div>
+              <p className="mt-1 text-xs text-ink-soft">
+                Distribución de clientes que abrieron el menú por día.
+              </p>
+            </div>
+
+            <div className="mt-6 flex items-end justify-between gap-2 sm:gap-3" style={{ height: 140 }}>
+              {analytics.weeklyViews.map((d) => (
+                <div key={d.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+                  <span className="text-[10px] font-semibold text-ink-soft">{d.views}</span>
+                  <div
+                    className="w-full rounded-t-md bg-terracotta transition-all hover:bg-terracotta-dark"
+                    style={{ height: `${(d.views / maxWeeklyViews) * 100}%`, minHeight: 6 }}
+                  />
+                  <span className="text-[11px] font-medium text-ink-soft">{d.day}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Platillos más vistos */}
+          <div className="rounded-2xl border border-line bg-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-olive">
+                  Platillos Más Vistos
+                </h3>
+                <Link href="/dashboard/analytics" className="text-xs font-semibold text-terracotta hover:underline">
+                  Ver todos →
+                </Link>
+              </div>
+              <p className="mt-1 text-xs text-ink-soft">
+                Los platillos que generan mayor interés en el menú.
+              </p>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              {analytics.topItems.slice(0, 3).map((item, idx) => (
+                <div key={item.name} className="flex items-center justify-between rounded-xl border border-line bg-white/50 p-3">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-cream text-xs font-bold text-ink">
+                      {idx + 1}
+                    </span>
+                    <span className="text-sm font-medium text-ink">{item.name}</span>
+                  </div>
+                  <span className="rounded-full bg-olive/10 px-2.5 py-0.5 text-xs font-semibold text-olive">
+                    {item.views} vistas
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. BANNER DE ACCIÓN RÁPIDA: Administrar Menú */}
+        <section className="rounded-2xl border border-line bg-gradient-to-r from-card to-cream p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-olive">
+              Gestión de Carta
+            </span>
+            <h3 className="mt-1 font-display text-2xl font-bold text-ink">
+              ¿Quieres hacer cambios en los platillos?
+            </h3>
+            <p className="mt-1 max-w-xl text-sm text-ink-soft">
+              Agrega nuevos productos, modifica precios, asigna fotos o marca platillos agotados al instante.
+            </p>
+          </div>
+          <Link
+            href="/dashboard/menu"
+            className="shrink-0 rounded-xl bg-terracotta px-6 py-3 text-sm font-semibold text-cream shadow-sm transition-colors hover:bg-terracotta-dark active:scale-95"
+          >
+            Ir a Editar Menú →
+          </Link>
+        </section>
       </div>
     </main>
   );

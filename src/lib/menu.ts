@@ -7,20 +7,29 @@ export type MenuItem = {
   description: string;
   price: number;
   available: boolean;
+  /** URL de imagen única (campo original, se mantiene por compatibilidad) */
   imageUrl: string;
+  /** Hasta 2 URLs de imagen para mostrar en el menú público */
+  images: string[];
 };
 
 export type MenuCategory = {
   id: string;
   name: string;
   items: MenuItem[];
+  /** Indica si la categoría está activa/visible en el menú público (por defecto true) */
+  available?: boolean;
 };
 
 export type MenuData = {
   business: {
     name: string;
+    tagline: string;
+    cuisineType: string;
     logoUrl: string;
+    coverImage: string;
     primaryColor: string;
+    accentColor: string;
   };
   categories: MenuCategory[];
 };
@@ -51,6 +60,7 @@ export async function updateItem(
     price: number;
     available: boolean;
     targetCategoryId: string;
+    images: string[];
   }
 ): Promise<void> {
   const menu = await getMenu();
@@ -61,6 +71,7 @@ export async function updateItem(
   item.description = updates.description;
   item.price = updates.price;
   item.available = updates.available;
+  item.images = updates.images;
 
   if (updates.targetCategoryId && updates.targetCategoryId !== categoryId) {
     const targetCategory = menu.categories.find((c) => c.id === updates.targetCategoryId);
@@ -83,7 +94,7 @@ export async function deleteItem(categoryId: string, itemId: string): Promise<vo
 
 export async function createItem(
   categoryId: string,
-  item: { name: string; description: string; price: number; available: boolean }
+  item: { name: string; description: string; price: number; available: boolean; images: string[] }
 ): Promise<void> {
   const menu = await getMenu();
   const category = menu.categories.find((c) => c.id === categoryId);
@@ -97,8 +108,53 @@ export async function createItem(
     price: item.price,
     available: item.available,
     imageUrl: "",
+    images: item.images,
   });
 
+  await writeMenu(menu);
+}
+
+export async function toggleCategoryAvailability(
+  categoryId: string,
+  available: boolean
+): Promise<void> {
+  const menu = await getMenu();
+  const category = menu.categories.find((c) => c.id === categoryId);
+  if (!category) return;
+  category.available = available;
+  await writeMenu(menu);
+}
+
+export async function createCategory(name: string): Promise<void> {
+  const menu = await getMenu();
+  const slug = name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const id = `cat-${slug || Date.now().toString(36)}`;
+
+  let finalId = id;
+  let counter = 1;
+  while (menu.categories.some((c) => c.id === finalId)) {
+    finalId = `${id}-${counter}`;
+    counter++;
+  }
+
+  menu.categories.push({
+    id: finalId,
+    name: name.trim(),
+    items: [],
+    available: true,
+  });
+
+  await writeMenu(menu);
+}
+
+export async function deleteCategory(categoryId: string): Promise<void> {
+  const menu = await getMenu();
+  menu.categories = menu.categories.filter((c) => c.id !== categoryId);
   await writeMenu(menu);
 }
 
