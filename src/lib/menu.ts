@@ -1,5 +1,6 @@
 import { promises as fs } from "fs";
 import path from "path";
+import { Redis } from "@upstash/redis";
 
 export type MenuItem = {
   id: string;
@@ -37,49 +38,44 @@ export type MenuData = {
 const MENU_PATH = path.join(process.cwd(), "data", "menu.json");
 const KV_KEY = "menu:casamilpa";
 
-// Variables de entorno para Vercel KV / Upstash Redis
-function getKvConfig() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (url && token) {
-    return { url, token };
+function getRedisClient(): Redis | null {
+  try {
+    const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+    const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+    if (url && token) {
+      return new Redis({ url, token });
+    }
+  } catch (err) {
+    console.warn("Could not initialize Upstash Redis:", err);
   }
   return null;
 }
 
 export async function getMenu(): Promise<MenuData> {
-  const kv = getKvConfig();
+  const redis = getRedisClient();
 
-  // 1. Si Vercel KV / Upstash está configurado, intentar leer de la base de datos en la nube
-  if (kv) {
+  // 1. Si Redis está conectado (en Vercel), leer de la base de datos en la nube
+  if (redis) {
     try {
-      const res = await fetch(`${kv.url}/get/${KV_KEY}`, {
-        headers: { Authorization: `Bearer ${kv.token}` },
-        cache: "no-store",
-      });
-      if (res.ok) {
-        const json = (await res.json()) as { result: string | null };
-        if (json.result) {
-          const parsed = (typeof json.result === "string"
-            ? JSON.parse(json.result)
-            : json.result) as MenuData;
-          return sanitizeMenuData(parsed);
-        }
+      const data = await redis.get<MenuData | string>(KV_KEY);
+      if (data) {
+        const parsed = typeof data === "string" ? (JSON.parse(data) as MenuData) : data;
+        return sanitizeMenuData(parsed);
       }
     } catch (err) {
-      console.warn("Could not read from cloud KV, falling back to local json:", err);
+      console.warn("Error fetching from Upstash Redis, using fallback:", err);
     }
   }
 
-  // 2. Fallback local a data/menu.json
+  // 2. Fallback a archivo local data/menu.json
   try {
     const raw = await fs.readFile(MENU_PATH, "utf-8");
     const data = JSON.parse(raw) as MenuData;
     const sanitized = sanitizeMenuData(data);
 
-    // Si KV está activo pero no tenía datos, sembrar los datos iniciales
-    if (kv) {
-      writeMenu(sanitized).catch(() => {});
+    // Si Redis está activo pero la clave está vacía, sembrar los datos iniciales
+    if (redis) {
+      redis.set(KV_KEY, sanitized).catch(() => {});
     }
 
     return sanitized;
@@ -113,29 +109,22 @@ function sanitizeMenuData(data: MenuData): MenuData {
 }
 
 export async function writeMenu(menu: MenuData): Promise<void> {
-  const kv = getKvConfig();
+  const redis = getRedisClient();
 
-  // 1. Si Vercel KV está configurado, guardar en la nube
-  if (kv) {
+  // 1. Guardar en Upstash Redis (persistencia real en Vercel)
+  if (redis) {
     try {
-      await fetch(`${kv.url}/set/${KV_KEY}`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${kv.token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(menu),
-      });
+      await redis.set(KV_KEY, menu);
     } catch (err) {
-      console.error("Error saving to cloud KV:", err);
+      console.error("Error saving to Upstash Redis:", err);
     }
   }
 
-  // 2. Intentar guardar en disco local (útil en localhost)
+  // 2. Guardar en archivo local (cuando corre en localhost)
   try {
     await fs.writeFile(MENU_PATH, `${JSON.stringify(menu, null, 2)}\n`, "utf-8");
   } catch {
-    // En Vercel Serverless fs.writeFile puede fallar por ser read-only filesystem; es esperado.
+    // En Vercel el filesystem es read-only; es normal que falle y se ignore.
   }
 }
 
