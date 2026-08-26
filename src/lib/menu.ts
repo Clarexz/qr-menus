@@ -37,17 +37,60 @@ export type MenuData = {
 const MENU_PATH = path.join(process.cwd(), "data", "menu.json");
 
 export async function getMenu(): Promise<MenuData> {
-  const raw = await fs.readFile(MENU_PATH, "utf-8");
-  return JSON.parse(raw) as MenuData;
+  try {
+    const raw = await fs.readFile(MENU_PATH, "utf-8");
+    const data = JSON.parse(raw) as MenuData;
+    // Asegurar que categories siempre sea un arreglo y que cada item tenga images[]
+    data.categories = data.categories || [];
+    data.categories.forEach((category) => {
+      category.items = category.items || [];
+      category.items.forEach((item) => {
+        item.images = Array.isArray(item.images) ? item.images : [];
+        item.available = item.available !== false;
+      });
+    });
+    return data;
+  } catch (error) {
+    console.error("Error reading menu data:", error);
+    return {
+      business: {
+        name: "Casa Milpa",
+        tagline: "Cocina mexicana de raíz",
+        cuisineType: "Mexicana · Cocina de temporada",
+        logoUrl: "",
+        coverImage: "",
+        primaryColor: "#9C4221",
+        accentColor: "#5b6b3f",
+      },
+      categories: [],
+    };
+  }
 }
 
 export async function writeMenu(menu: MenuData): Promise<void> {
-  await fs.writeFile(MENU_PATH, `${JSON.stringify(menu, null, 2)}\n`, "utf-8");
+  try {
+    await fs.writeFile(MENU_PATH, `${JSON.stringify(menu, null, 2)}\n`, "utf-8");
+  } catch (error) {
+    console.error("Error writing menu data:", error);
+  }
 }
 
 function findItem(menu: MenuData, categoryId: string, itemId: string) {
-  const category = menu.categories.find((c) => c.id === categoryId);
-  const item = category?.items.find((i) => i.id === itemId);
+  let category = menu.categories.find((c) => c.id === categoryId);
+  let item = category?.items.find((i) => i.id === itemId);
+
+  // Si no se encuentra en la categoría especificada, buscar en todas las categorías
+  if (!item) {
+    for (const c of menu.categories) {
+      const found = c.items.find((i) => i.id === itemId);
+      if (found) {
+        category = c;
+        item = found;
+        break;
+      }
+    }
+  }
+
   return { category, item };
 }
 
@@ -65,15 +108,20 @@ export async function updateItem(
 ): Promise<void> {
   const menu = await getMenu();
   const { category, item } = findItem(menu, categoryId, itemId);
-  if (!category || !item) return;
+  if (!category || !item) {
+    console.warn(`Item not found for update: ${itemId} in category ${categoryId}`);
+    return;
+  }
 
-  item.name = updates.name;
-  item.description = updates.description;
-  item.price = updates.price;
-  item.available = updates.available;
-  item.images = updates.images;
+  item.name = String(updates.name || item.name).trim();
+  item.description = String(updates.description ?? item.description).trim();
+  item.price = Number.isFinite(updates.price) ? updates.price : item.price;
+  item.available = Boolean(updates.available);
+  item.images = Array.isArray(updates.images) ? updates.images : [];
+  item.imageUrl = item.images[0] || "";
 
-  if (updates.targetCategoryId && updates.targetCategoryId !== categoryId) {
+  // Si se solicitó mover a otra categoría
+  if (updates.targetCategoryId && updates.targetCategoryId !== category.id) {
     const targetCategory = menu.categories.find((c) => c.id === updates.targetCategoryId);
     if (targetCategory) {
       category.items = category.items.filter((i) => i.id !== itemId);
@@ -86,10 +134,20 @@ export async function updateItem(
 
 export async function deleteItem(categoryId: string, itemId: string): Promise<void> {
   const menu = await getMenu();
-  const category = menu.categories.find((c) => c.id === categoryId);
-  if (!category) return;
-  category.items = category.items.filter((i) => i.id !== itemId);
-  await writeMenu(menu);
+  let found = false;
+
+  // Eliminar de la categoría especificada o de cualquiera donde se encuentre
+  for (const cat of menu.categories) {
+    const prevLength = cat.items.length;
+    cat.items = cat.items.filter((i) => i.id !== itemId);
+    if (cat.items.length !== prevLength) {
+      found = true;
+    }
+  }
+
+  if (found) {
+    await writeMenu(menu);
+  }
 }
 
 export async function createItem(
@@ -101,14 +159,16 @@ export async function createItem(
   if (!category) return;
 
   const id = `item-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+  const images = Array.isArray(item.images) ? item.images : [];
+
   category.items.push({
     id,
-    name: item.name,
-    description: item.description,
-    price: item.price,
-    available: item.available,
-    imageUrl: "",
-    images: item.images,
+    name: String(item.name).trim(),
+    description: String(item.description ?? "").trim(),
+    price: Number.isFinite(item.price) ? item.price : 0,
+    available: Boolean(item.available),
+    imageUrl: images[0] || "",
+    images,
   });
 
   await writeMenu(menu);
