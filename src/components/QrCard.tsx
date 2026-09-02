@@ -59,10 +59,10 @@ export default function QrCard({
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-card p-6 sm:p-8 shadow-sm">
+    <div className="rounded-2xl border border-line bg-card p-4 sm:p-8 shadow-sm">
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:gap-8">
         {/* Contenedor del QR */}
-        <div className="shrink-0 rounded-2xl border border-line bg-white p-4 shadow-sm">
+        <div className="shrink-0 rounded-2xl border border-line bg-white p-3 sm:p-4 shadow-sm">
           <div ref={canvasWrapRef} className="hidden">
             <QRCodeCanvas value={url} size={512} level="M" marginSize={2} />
           </div>
@@ -72,7 +72,7 @@ export default function QrCard({
         </div>
 
         {/* Información y botones */}
-        <div className="flex-1 min-w-0 text-center sm:text-left">
+        <div className="flex-1 min-w-0 text-center sm:text-left w-full">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-olive">
               Menú Digital
@@ -88,7 +88,7 @@ export default function QrCard({
 
           {/* Enlace con botón de copiar */}
           <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-white/70 p-2 text-left">
-            <p className="flex-1 truncate px-2 font-mono text-xs text-ink-soft select-all">
+            <p className="flex-1 min-w-0 truncate px-2 font-mono text-xs text-ink-soft select-all">
               {url}
             </p>
             <button

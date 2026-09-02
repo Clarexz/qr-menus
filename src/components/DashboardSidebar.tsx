@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -11,6 +11,27 @@ interface DashboardSidebarProps {
 export default function DashboardSidebar({ businessName }: DashboardSidebarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Cerrar el drawer al cambiar de ruta
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  // Bloquear scroll de fondo cuando el menú móvil está abierto
+  useEffect(() => {
+    if (mobileOpen) {
+      const originalOverflow = document.body.style.overflow;
+      const originalTouchAction = document.body.style.touchAction;
+
+      document.body.style.overflow = "hidden";
+      document.body.style.touchAction = "none";
+
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        document.body.style.touchAction = originalTouchAction;
+      };
+    }
+  }, [mobileOpen]);
 
   // No mostrar la barra lateral en la página de login
   if (pathname === "/dashboard/login") {
@@ -54,19 +75,24 @@ export default function DashboardSidebar({ businessName }: DashboardSidebarProps
     <>
       {/* Mobile Top Navbar */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-card px-4 py-3 md:hidden">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-soft">
+        <Link
+          href="/dashboard"
+          onClick={() => setMobileOpen(false)}
+          className="group flex flex-col text-left transition-opacity hover:opacity-85 active:opacity-70 focus:outline-none"
+          title="Ir al inicio del panel"
+        >
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-soft group-hover:text-terracotta transition-colors">
             Panel de control
           </span>
           <p className="font-display text-lg font-bold text-ink leading-tight">
             {businessName}
           </p>
-        </div>
+        </Link>
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="rounded-lg border border-line p-2 text-ink transition-colors hover:bg-cream active:bg-line"
-          aria-label="Abrir menú de navegación"
+          className="rounded-lg border border-line p-2 text-ink transition-colors hover:bg-cream active:bg-line cursor-pointer"
+          aria-label={mobileOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
         >
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             {mobileOpen ? (
@@ -82,25 +108,34 @@ export default function DashboardSidebar({ businessName }: DashboardSidebarProps
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm md:hidden"
+          onTouchMove={(e) => e.preventDefault()}
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm md:hidden touch-none"
         />
       )}
 
       {/* Sidebar Container: Fixed viewport height on desktop (md:sticky md:top-0 md:h-screen) */}
       <aside
+        style={{ touchAction: "pan-y" }}
         className={[
-          "fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-line bg-card transition-transform duration-200 ease-in-out md:sticky md:top-0 md:h-screen md:translate-x-0 md:z-auto",
+          "fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-line bg-card transition-transform duration-200 ease-in-out overscroll-contain md:sticky md:top-0 md:h-screen md:translate-x-0 md:z-auto",
           mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0",
         ].join(" ")}
       >
         {/* Header de la barra lateral */}
         <div className="shrink-0 p-6 pb-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-olive">
-            Restaurante
-          </p>
-          <h2 className="mt-1 font-display text-2xl font-bold text-ink truncate">
-            {businessName}
-          </h2>
+          <Link
+            href="/dashboard"
+            onClick={() => setMobileOpen(false)}
+            className="group block transition-opacity hover:opacity-85 focus:outline-none"
+            title="Ir al inicio del panel"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-olive group-hover:text-terracotta transition-colors">
+              Restaurante
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-bold text-ink truncate">
+              {businessName}
+            </h2>
+          </Link>
         </div>
 
         {/* Enlaces de navegación con scroll interno si fuera necesario */}

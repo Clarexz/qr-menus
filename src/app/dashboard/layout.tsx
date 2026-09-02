@@ -13,9 +13,9 @@ export default async function DashboardLayout({
 
   return (
     <ToastProvider>
-      <div className="flex min-h-screen flex-col bg-cream md:flex-row md:items-start">
+      <div className="flex min-h-screen w-full flex-col bg-cream md:flex-row md:items-start overflow-x-hidden">
         <DashboardSidebar businessName={menu.business.name} />
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 w-full overflow-x-hidden">
           {children}
         </div>
       </div>

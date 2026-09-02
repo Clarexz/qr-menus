@@ -65,12 +65,13 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
               className="h-full w-full object-cover"
             />
 
-            {/* Indicador "+1" cuando hay segunda imagen */}
+            {/* Badge discreto en la esquina cuando hay más de una foto */}
             {extraCount > 0 && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                <span className="text-sm font-semibold text-white">
-                  +{extraCount}
-                </span>
+              <div className="absolute bottom-1.5 right-1.5 flex items-center gap-0.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-md backdrop-blur-xs">
+                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>+{extraCount}</span>
               </div>
             )}
           </button>
@@ -82,6 +83,8 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
         <ImageLightbox
           images={item.images}
           itemName={item.name}
+          itemDescription={item.description}
+          itemPrice={item.price}
           isOpen={lightboxOpen}
           onClose={() => setLightboxOpen(false)}
         />

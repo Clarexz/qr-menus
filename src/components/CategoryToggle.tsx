@@ -22,27 +22,45 @@ export default function CategoryToggle({
         });
       }}
       onClick={(e) => e.stopPropagation()}
-      className="flex items-center gap-2"
+      className="flex items-center"
     >
       <input type="hidden" name="categoryId" value={categoryId} />
       <label
         className={[
-          "flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all shadow-2xs",
-          isAvailable
-            ? "border-olive/30 bg-olive/10 text-olive hover:bg-olive/15"
-            : "border-line bg-white/80 text-ink-soft opacity-70 hover:opacity-100",
-          isPending ? "opacity-50 cursor-wait" : "",
+          "group flex cursor-pointer items-center gap-2 rounded-lg py-1 px-1.5 transition-colors select-none",
+          isPending ? "opacity-50 cursor-wait" : "hover:bg-cream active:opacity-75",
         ].join(" ")}
-        title={isAvailable ? "Haz clic para ocultar del menú" : "Haz clic para mostrar en el menú"}
+        title={
+          isAvailable
+            ? "Desmarca para ocultar esta sección del menú público"
+            : "Marca para hacer visible esta sección en el menú público"
+        }
       >
+        {/* Checkbox cuadrado claramente reconocible */}
         <input
           type="checkbox"
           name="available"
           defaultChecked={isAvailable}
+          disabled={isPending}
           onChange={(e) => e.currentTarget.form?.requestSubmit()}
-          className="h-3.5 w-3.5 rounded border-line accent-terracotta cursor-pointer"
+          className="h-4 w-4 rounded border-2 border-line bg-white accent-terracotta transition-colors cursor-pointer shrink-0 focus:outline-hidden"
         />
-        <span>{isAvailable ? "Categoría activa" : "Oculta del menú"}</span>
+
+        <span className="text-xs font-semibold tracking-normal select-none">
+          {isPending ? (
+            <span className="text-ink-soft italic">Guardando...</span>
+          ) : isAvailable ? (
+            <span className="text-olive flex items-center gap-1 font-semibold">
+              Activa
+              <span className="hidden sm:inline font-normal text-ink-soft/80">en menú</span>
+            </span>
+          ) : (
+            <span className="text-ink-soft">
+              Oculta
+              <span className="hidden sm:inline font-normal text-ink-soft/60">del menú</span>
+            </span>
+          )}
+        </span>
       </label>
     </form>
   );

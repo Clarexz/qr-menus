@@ -39,11 +39,8 @@ export default function BrandHero({ business }: BrandHeroProps) {
   // Altura actual del hero
   const currentHeight = HERO_FULL_HEIGHT - SHRINK_RANGE * progress;
 
-  // Parallax: la imagen se desplaza más lento que el scroll
-  const parallaxY = Math.min(scrollY, SHRINK_RANGE) * 0.35;
-
-  // Desenfoque progresivo: 0px arriba -> 12px colapsado
-  const blurAmount = (progress * 12).toFixed(1);
+  // Desenfoque progresivo muy sutil y ligero para máximo rendimiento en móviles (0px -> máx 2px)
+  const blurAmount = progress > 0.05 ? (progress * 2).toFixed(1) : "0";
 
   // Tagline y badge desaparecen rápido al scrollear
   const detailOpacity = Math.max(0, 1 - progress * 2.5);
@@ -73,18 +70,15 @@ export default function BrandHero({ business }: BrandHeroProps) {
       >
         {hasCover && (
           <>
-            {/* Imagen con Parallax + Desenfoque progresivo */}
+            {/* Imagen sin parallax y con blur ultraligero para no saturar la GPU */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={business.coverImage}
               alt=""
               role="presentation"
-              className="pointer-events-none absolute inset-x-0 top-0 h-full w-full select-none object-cover"
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
               style={{
-                height: HERO_FULL_HEIGHT + 100,
-                transform: `translateY(${parallaxY}px) scale(${1 + progress * 0.08})`,
-                filter: `blur(${blurAmount}px)`,
-                willChange: "transform, filter",
+                filter: blurAmount === "0" ? "none" : `blur(${blurAmount}px)`,
               }}
             />
 
@@ -108,13 +102,13 @@ export default function BrandHero({ business }: BrandHeroProps) {
             <img
               src={business.logoUrl}
               alt={business.name}
-              className="pointer-events-none mb-2 h-10 w-auto select-none object-contain drop-shadow"
+              className="pointer-events-none mb-2 h-10 w-auto select-none object-contain drop-shadow-sm"
               style={{ opacity: detailOpacity }}
             />
           )}
           <h1
             className={`font-display font-bold leading-none tracking-tight ${
-              hasCover ? "drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" : ""
+              hasCover ? "drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" : ""
             }`}
             style={{ fontSize: nameFontSize, color: textColor }}
           >
@@ -133,16 +127,15 @@ export default function BrandHero({ business }: BrandHeroProps) {
             }}
           >
             {business.tagline && (
-              <p className="text-sm font-light tracking-wide text-white/90 drop-shadow">
+              <p className="text-sm font-light tracking-wide text-white/90 drop-shadow-sm">
                 {business.tagline}
               </p>
             )}
             {business.cuisineType && (
               <span
-                className="mt-3 inline-block rounded-full border border-white/30 px-3.5 py-1 text-xs font-medium uppercase tracking-widest text-white/90 drop-shadow"
+                className="mt-3 inline-block rounded-full border border-white/30 px-3.5 py-1 text-xs font-medium uppercase tracking-widest text-white/90 shadow-sm"
                 style={{
-                  backdropFilter: "blur(6px)",
-                  background: hasCover ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.12)",
+                  background: hasCover ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0.2)",
                 }}
               >
                 {business.cuisineType}

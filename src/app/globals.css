@@ -28,6 +28,21 @@ body {
   color: var(--milpa-ink);
   background: var(--milpa-cream);
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Permitir selección y edición de texto en campos de formulario */
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
 }
 
 /* Quitar tap highlight en mobile */
@@ -44,8 +59,38 @@ dialog {
   max-height: 100dvh;
 }
 
+dialog[open] {
+  animation: lightbox-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+dialog[open]::backdrop {
+  animation: backdrop-fade 0.25s ease-out forwards;
+}
+
+@keyframes lightbox-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @layer utilities {

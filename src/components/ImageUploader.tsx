@@ -20,16 +20,50 @@ export default function ImageUploader({
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
-    const newUrls: string[] = [];
     const maxAllowed = 2 - images.length;
     const filesToProcess = Array.from(files).slice(0, maxAllowed);
 
     filesToProcess.forEach((file) => {
-      const previewUrl = URL.createObjectURL(file);
-      newUrls.push(previewUrl);
-    });
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const result = event.target?.result as string;
+        if (!result) return;
 
-    setImages((prev) => [...prev, ...newUrls].slice(0, 2));
+        // Comprimir y redimensionar con canvas a máx 800px para persistir Base64 liviano
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxDim = 800;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > maxDim) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            }
+          } else {
+            if (height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, width, height);
+            const optimizedBase64 = canvas.toDataURL("image/jpeg", 0.82);
+            setImages((prev) => [...prev, optimizedBase64].slice(0, 2));
+          } else {
+            setImages((prev) => [...prev, result].slice(0, 2));
+          }
+        };
+        img.src = result;
+      };
+      reader.readAsDataURL(file);
+    });
 
     // Reset input
     if (fileInputRef.current) {
@@ -40,6 +74,15 @@ export default function ImageUploader({
   function handleAddUrl() {
     const trimmed = urlInput.trim();
     if (!trimmed || images.length >= 2) return;
+
+    // Detectar si el usuario pegó la URL de la página web de Unsplash
+    if (trimmed.includes("unsplash.com/photos/")) {
+      alert(
+        "Aviso sobre Unsplash:\n\nHas pegado el enlace de la página web de Unsplash. Para obtener la imagen directa, haz clic derecho sobre la fotografía en Unsplash y selecciona 'Copiar dirección de la imagen' (debe comenzar con https://images.unsplash.com/...)."
+      );
+      return;
+    }
+
     setImages((prev) => [...prev, trimmed].slice(0, 2));
     setUrlInput("");
   }
@@ -57,7 +100,7 @@ export default function ImageUploader({
       <input type="hidden" name={name1} value={images[0] ?? ""} />
       <input type="hidden" name={name2} value={images[1] ?? ""} />
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <label className="text-xs font-semibold uppercase tracking-[0.15em] text-olive">
           Fotografías del platillo (Máx. 2)
         </label>
@@ -126,12 +169,12 @@ export default function ImageUploader({
                 value={urlInput}
                 onChange={(e) => setUrlInput(e.target.value)}
                 placeholder="https://images.unsplash.com/..."
-                className="flex-1 rounded-lg border border-line bg-white px-3 py-2 text-xs text-ink placeholder:text-ink-soft/40"
+                className="flex-1 min-w-0 rounded-lg border border-line bg-white px-3 py-2 text-xs text-ink placeholder:text-ink-soft/40 focus:border-terracotta focus:outline-hidden"
               />
               <button
                 type="button"
                 onClick={handleAddUrl}
-                className="rounded-lg border border-line bg-cream px-3 py-2 text-xs font-semibold text-ink transition-colors hover:bg-line"
+                className="shrink-0 rounded-lg border border-line bg-cream px-3 py-2 text-xs font-semibold text-ink transition-colors hover:bg-line"
               >
                 Agregar
               </button>
@@ -142,11 +185,11 @@ export default function ImageUploader({
 
       {/* Grid de Previews de las imágenes seleccionadas */}
       {images.length > 0 && (
-        <div className="grid grid-cols-2 gap-3 pt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           {images.map((src, index) => (
             <div
               key={index}
-              className="relative flex items-center gap-3 overflow-hidden rounded-xl border border-line bg-white p-2 shadow-xs"
+              className="relative flex items-center gap-3 overflow-hidden rounded-xl border border-line bg-white p-2 shadow-xs min-w-0"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -160,7 +203,7 @@ export default function ImageUploader({
                   {index === 0 ? "Foto Principal" : "Foto Secundaria"}
                 </span>
                 <p className="mt-1 truncate text-[11px] text-ink-soft font-mono">
-                  {src.startsWith("blob:") ? "Archivo local cargado" : src}
+                  {src.startsWith("data:") || src.startsWith("blob:") ? "Archivo local guardado" : src}
                 </p>
               </div>
 

@@ -36,23 +36,23 @@ export default function AddCategoryForm() {
         <form
           ref={formRef}
           action={handleSubmit}
-          className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-card p-3.5 shadow-sm sm:gap-3"
+          className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-2xl border border-line bg-card p-3 shadow-sm sm:gap-3 w-full sm:w-auto"
         >
-          <div className="flex-1 min-w-[200px]">
+          <div className="w-full sm:w-64">
             <input
               name="name"
               required
               autoFocus
-              placeholder="Nombre de la nueva categoría (ej. Coctelería)"
+              placeholder="Nombre de la nueva categoría"
               className="w-full rounded-lg border border-line bg-white px-3 py-1.5 text-xs text-ink placeholder:text-ink-soft/40 focus:border-terracotta focus:outline-hidden"
             />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-end">
             <button
               type="submit"
               disabled={isPending}
-              className="rounded-lg bg-terracotta px-4 py-1.5 text-xs font-semibold text-cream transition-colors hover:bg-terracotta-dark disabled:opacity-50"
+              className="flex-1 sm:flex-none rounded-lg bg-terracotta px-3.5 py-1.5 text-xs font-semibold text-cream transition-colors hover:bg-terracotta-dark disabled:opacity-50"
             >
               {isPending ? "Creando..." : "Crear Categoría"}
             </button>
