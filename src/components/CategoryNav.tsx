@@ -24,7 +24,7 @@ export default function CategoryNav({ categories }: CategoryNavProps) {
       },
       {
         // Activa cuando la sección entra bajo el header colapsado (60px) + nav (~50px)
-        rootMargin: "-110px 0px -60% 0px",
+        rootMargin: "-125px 0px -60% 0px",
         threshold: 0,
       }
     );
@@ -51,18 +51,18 @@ export default function CategoryNav({ categories }: CategoryNavProps) {
     const el = document.getElementById(id);
     if (!el) return;
     // Compensar la barra superior colapsada (60px) + el nav sticky (~48px) = 108px
-    const top = el.getBoundingClientRect().top + window.scrollY - 108;
+    const top = el.getBoundingClientRect().top + window.scrollY - 124;
     window.scrollTo({ top, behavior: "smooth" });
   }
 
   return (
     <nav
-      className="sticky top-[60px] z-10 border-b border-separator bg-surface"
+      className="sticky top-[60px] z-10 border-b border-sw-line bg-sw-bg/95 backdrop-blur-md"
       aria-label="Categorías del menú"
     >
       <div
         ref={navRef}
-        className="scrollbar-none flex gap-1 overflow-x-auto px-4 py-2.5"
+        className="scrollbar-none flex gap-2 overflow-x-auto px-4 py-2"
       >
         {categories.map(({ id, name }) => {
           const isActive = activeId === id;
@@ -73,12 +73,11 @@ export default function CategoryNav({ categories }: CategoryNavProps) {
               onClick={() => scrollToSection(id)}
               aria-current={isActive ? "true" : undefined}
               className={[
-                "shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-150",
+                "flex min-h-[44px] shrink-0 items-center rounded-md border px-4 font-condensed text-[15px] font-bold uppercase tracking-wider transition-colors duration-150",
                 isActive
-                  ? "text-white"
-                  : "text-ink-muted hover:text-ink active:text-ink",
+                  ? "border-sw-orange bg-sw-orange text-sw-bg"
+                  : "border-sw-line bg-sw-card text-sw-muted hover:border-sw-olive-light hover:text-sw-text",
               ].join(" ")}
-              style={isActive ? { backgroundColor: "var(--brand-primary)" } : undefined}
             >
               {name}
             </button>

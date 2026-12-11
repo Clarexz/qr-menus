@@ -5,7 +5,7 @@ export default function DashboardLoginPage() {
     <main className="flex min-h-screen flex-col items-center justify-center bg-cream px-4 py-16">
       <div className="w-full max-w-sm rounded-2xl border border-line bg-card p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-soft">
-          Casa Milpa
+          Soldier Wings
         </p>
         <h1 className="mt-2 font-display text-3xl text-ink">Iniciar sesión</h1>
         <p className="mt-1 text-sm text-ink-soft">Accede al panel de administración.</p>
@@ -16,8 +16,8 @@ export default function DashboardLoginPage() {
             <input
               type="email"
               name="email"
-              placeholder="dueno@casamilpa.com"
-              defaultValue="dueno@casamilpa.com"
+              placeholder="dueno@soldierwings.com"
+              defaultValue="dueno@soldierwings.com"
               className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
             />
           </label>

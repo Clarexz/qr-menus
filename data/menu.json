@@ -1,98 +1,187 @@
 {
   "business": {
-    "name": "Casa Milpa",
-    "tagline": "Cocina mexicana de raíz",
-    "cuisineType": "Mexicana · Cocina de temporada",
+    "name": "Soldier Wings",
+    "tagline": "Alitas con disciplina de sabor",
+    "cuisineType": "Wings · Bar & Grill · Reynosa",
     "logoUrl": "",
-    "coverImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=80",
-    "primaryColor": "#9C4221",
-    "accentColor": "#5b6b3f"
+    "coverImage": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=1400&q=80",
+    "primaryColor": "#F97316",
+    "accentColor": "#4B5320",
+    "phone": "+52 899 953 5353",
+    "instagram": "soldierwingsreynosa",
+    "hours": "Dom–Mié 12:00–23:00 · Jue–Sáb 12:00–00:00",
+    "locations": [
+      {
+        "name": "Plaza H100",
+        "address": "Rosas 709, Jardines Coloniales, Reynosa, Tamps."
+      },
+      {
+        "name": "Plaza Aeropuerto",
+        "address": "Reynosa, Tamps."
+      }
+    ],
+    "rating": "4.1",
+    "sauces": [
+      {
+        "name": "Buffalo Clásica",
+        "heat": 2
+      },
+      {
+        "name": "BBQ Ahumada",
+        "heat": 1
+      },
+      {
+        "name": "Mango Habanero",
+        "heat": 3
+      },
+      {
+        "name": "Lemon Pepper",
+        "heat": 1
+      },
+      {
+        "name": "Parmesano Ajo",
+        "heat": 1
+      },
+      {
+        "name": "Chipotle Miel",
+        "heat": 2
+      },
+      {
+        "name": "Tamarindo Chile",
+        "heat": 3
+      },
+      {
+        "name": "Napalm",
+        "heat": 5
+      }
+    ]
   },
   "categories": [
     {
-      "id": "cat-entradas",
-      "name": "Para Empezar",
+      "id": "cat-promo",
+      "name": "Promo del Día",
       "items": [
         {
-          "id": "item-guac",
-          "name": "Guacamole de Molcajete",
-          "description": "Aguacate martajado con jitomate, cebolla morada, cilantro y un toque de serrano. Se sirve con totopos recién fritos.",
-          "price": 145,
+          "id": "item-martes-compartir",
+          "name": "Martes de Alitas para Compartir",
+          "description": "Promo solo martes: 15 alitas con 2 salsas a elegir y papas gajo para la tropa.",
+          "price": 454,
           "available": true,
-          "imageUrl": "",
+          "imageUrl": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80",
           "images": [
-            "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80"
+          ],
+          "badge": "⭐ Solo martes"
+        },
+        {
+          "id": "item-happy-escuadron",
+          "name": "Dúo Escuadrón",
+          "description": "7 alitas con 1 salsa y una cerveza nacional bien fría. Todos los días hasta las 6 pm.",
+          "price": 199,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=800&q=80"
           ]
-        },
-        {
-          "id": "item-esquites",
-          "name": "Esquites de la Casa",
-          "description": "Elote desgranado en caldillo de epazote, mayonesa, queso cotija y chile piquín al gusto.",
-          "price": 95,
-          "available": true,
-          "imageUrl": "",
-          "images": []
-        },
-        {
-          "id": "item-queso-fundido",
-          "name": "Queso Fundido con Chorizo",
-          "description": "Mezcla de quesos gratinados con chorizo artesanal, servido con tortillas de maíz hechas a mano.",
-          "price": 165,
-          "available": true,
-          "imageUrl": "",
-          "images": []
-        },
-        {
-          "id": "item-tostadas-atun",
-          "name": "Tostadas de Atún",
-          "description": "Atún sellado, aguacate, pepino y aderezo de chipotle sobre tostada de maíz azul.",
-          "price": 175,
-          "available": false,
-          "imageUrl": "",
-          "images": []
         }
-      ],
-      "available": true
+      ]
     },
     {
-      "id": "cat-antojitos",
-      "name": "Antojitos",
+      "id": "cat-alitas",
+      "name": "Alitas",
       "items": [
         {
-          "id": "item-tacos-pastor",
-          "name": "Tacos al Pastor",
-          "description": "Orden de tres tacos con trompo marinado en adobo, piña asada, cebolla y cilantro.",
-          "price": 135,
+          "id": "item-alitas-7",
+          "name": "Alitas 7 pz",
+          "description": "7 alitas jugosas con 1 salsa a elegir. Incluye apio y aderezo ranch.",
+          "price": 155,
           "available": true,
-          "imageUrl": "",
+          "imageUrl": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80",
           "images": [
-            "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80"
           ]
         },
         {
-          "id": "item-tacos-suadero",
-          "name": "Tacos de Suadero",
-          "description": "Orden de tres tacos de suadero confitado, con salsa verde tatemada.",
-          "price": 130,
+          "id": "item-alitas-10",
+          "name": "Alitas 10 pz",
+          "description": "10 alitas con 2 salsas a elegir. Incluye apio y aderezo ranch.",
+          "price": 209,
           "available": true,
-          "imageUrl": "",
-          "images": []
+          "imageUrl": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80"
+          ],
+          "badge": "🔥 Más pedido"
         },
         {
-          "id": "item-sope-tinga",
-          "name": "Sopes de Tinga",
-          "description": "Dos sopes de masa gruesa con tinga de pollo, frijol refrito, lechuga y crema.",
-          "price": 120,
+          "id": "item-alitas-20",
+          "name": "Alitas 20 pz",
+          "description": "20 alitas con 3 salsas a elegir. Ideales para compartir en mesa.",
+          "price": 389,
           "available": true,
-          "imageUrl": "",
-          "images": []
+          "imageUrl": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80"
+          ]
         },
         {
-          "id": "item-quesadillas-flor",
-          "name": "Quesadillas de Flor de Calabaza",
-          "description": "Tortilla hecha a mano rellena de flor de calabaza y queso Oaxaca, con salsa martajada.",
-          "price": 110,
+          "id": "item-alitas-30",
+          "name": "Alitas 30 pz",
+          "description": "30 alitas con 4 salsas a elegir. Apio, zanahoria y ranch incluidos.",
+          "price": 569,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80"
+          ]
+        },
+        {
+          "id": "item-alitas-50",
+          "name": "Alitas 50 pz",
+          "description": "50 alitas con 6 salsas a elegir. Misión grupal.",
+          "price": 899,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat-boneless",
+      "name": "Boneless",
+      "items": [
+        {
+          "id": "item-boneless-10",
+          "name": "Boneless 10 pz",
+          "description": "10 piezas de pechuga empanizada con 1 salsa a elegir. Sin hueso, sin excusas.",
+          "price": 189,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?auto=format&fit=crop&w=800&q=80"
+          ]
+        },
+        {
+          "id": "item-boneless-20",
+          "name": "Boneless 20 pz",
+          "description": "20 piezas de pechuga empanizada con 2 salsas a elegir.",
+          "price": 349,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?auto=format&fit=crop&w=800&q=80"
+          ]
+        },
+        {
+          "id": "item-boneless-40",
+          "name": "Boneless 40 pz",
+          "description": "40 piezas con 4 salsas a elegir para toda la unidad.",
+          "price": 639,
           "available": true,
           "imageUrl": "",
           "images": []
@@ -100,78 +189,161 @@
       ]
     },
     {
-      "id": "cat-fuertes",
-      "name": "Platos Fuertes",
+      "id": "cat-combos",
+      "name": "Combos",
       "items": [
         {
-          "id": "item-mole",
-          "name": "Pechuga en Mole Negro",
-          "description": "Pechuga de pollo bañada en mole negro oaxaqueño, arroz rojo y ajonjolí tostado.",
-          "price": 245,
+          "id": "item-ribs-wings",
+          "name": "Ribs & Wings",
+          "description": "Media costilla BBQ ahumada + 10 alitas con 2 salsas + papas sazonadas.",
+          "price": 389,
           "available": true,
-          "imageUrl": "",
+          "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
           "images": [
-            "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80"
+          ],
+          "badge": "🔥 Más pedido"
+        },
+        {
+          "id": "item-combo-pareja",
+          "name": "Combo Pareja",
+          "description": "10 alitas con 2 salsas, papas gajo y 2 cervezas nacionales o limonadas.",
+          "price": 469,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80"
           ]
         },
         {
-          "id": "item-costillas",
-          "name": "Costillas en Salsa de Tamarindo",
-          "description": "Costillas de cerdo braseadas por seis horas, glaseadas en salsa de tamarindo y chile guajillo.",
-          "price": 285,
+          "id": "item-combo-peloton",
+          "name": "Combo Pelotón 20 alitas",
+          "description": "20 alitas con 3 salsas, papas gajo y 4 refrescos.",
+          "price": 740,
           "available": true,
-          "imageUrl": "",
+          "imageUrl": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80"
+          ]
+        },
+        {
+          "id": "item-combo-batallon",
+          "name": "Combo Batallón 50 alitas",
+          "description": "50 alitas con 6 salsas, 2 órdenes de papas gajo y 8 refrescos.",
+          "price": 1883,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat-costillas-burgers",
+      "name": "Costillas & Hamburguesas",
+      "items": [
+        {
+          "id": "item-media-costilla",
+          "name": "Media Costilla BBQ",
+          "description": "Media rack de costilla de cerdo ahumada, glaseada en BBQ, con papas y ensalada.",
+          "price": 289,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+          ]
+        },
+        {
+          "id": "item-rack-completo",
+          "name": "Rack Completo",
+          "description": "Rack completo de costillas para quien viene con hambre de combate.",
+          "price": 459,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80",
           "images": [
             "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80"
           ]
         },
         {
-          "id": "item-pescado-zarandeado",
-          "name": "Pescado Zarandeado",
-          "description": "Filete de pescado del día marinado en achiote y adobo, asado al carbón. Se sirve con tortillas y salsa de chiltepín.",
-          "price": 265,
+          "id": "item-burger-soldier",
+          "name": "Hamburguesa Soldier",
+          "description": "Carne de res 200 g, queso cheddar, tocino, lechuga, jitomate y papas.",
+          "price": 189,
           "available": true,
-          "imageUrl": "",
-          "images": []
+          "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+          ]
         },
         {
-          "id": "item-chile-relleno",
-          "name": "Chile Relleno de la Casa",
-          "description": "Chile poblano relleno de picadillo de res y pasas, capeado, en caldillo de jitomate.",
-          "price": 195,
-          "available": true,
-          "imageUrl": "",
-          "images": []
+          "id": "item-burger-napalm",
+          "name": "Hamburguesa Napalm",
+          "description": "Doble carne, queso pepper jack, jalapeño y salsa Napalm. Para valientes.",
+          "price": 229,
+          "available": false,
+          "imageUrl": "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=80"
+          ]
         }
       ]
     },
     {
-      "id": "cat-postres",
-      "name": "Postres",
+      "id": "cat-compartir",
+      "name": "Para Compartir",
       "items": [
         {
-          "id": "item-flan",
-          "name": "Flan Napolitano",
-          "description": "Receta de la abuela, con caramelo oscuro y un toque de canela.",
-          "price": 85,
+          "id": "item-papas-gajo",
+          "name": "Papas Gajo",
+          "description": "Papas gajo doradas con sal y pimienta, con aderezo ranch o chipotle.",
+          "price": 99,
           "available": true,
-          "imageUrl": "",
-          "images": []
+          "imageUrl": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=80"
+          ]
         },
         {
-          "id": "item-pastel-tres-leches",
-          "name": "Pastel de Tres Leches",
-          "description": "Bizcocho esponjoso bañado en tres leches, con crema batida y canela.",
-          "price": 90,
+          "id": "item-papas-sazonadas",
+          "name": "Papas Sazonadas",
+          "description": "Papas a la francesa con nuestro sazonador especial de la casa.",
+          "price": 89,
           "available": true,
-          "imageUrl": "",
-          "images": []
+          "imageUrl": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
+          ]
         },
         {
-          "id": "item-churros",
-          "name": "Churros con Cajeta",
-          "description": "Cinco churros espolvoreados con azúcar y canela, con cajeta para acompañar.",
-          "price": 80,
+          "id": "item-nachos",
+          "name": "Nachos Soldier",
+          "description": "Totopos con queso fundido, frijoles, pico de gallo, jalapeño y crema.",
+          "price": 159,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=800&q=80"
+          ]
+        },
+        {
+          "id": "item-dedos-queso",
+          "name": "Dedos de Queso",
+          "description": "6 dedos de queso mozzarella empanizados con aderezo marinara.",
+          "price": 129,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?auto=format&fit=crop&w=800&q=80"
+          ]
+        },
+        {
+          "id": "item-aros-cebolla",
+          "name": "Aros de Cebolla",
+          "description": "Aros de cebolla empanizados y crujientes con aderezo ranch.",
+          "price": 109,
           "available": true,
           "imageUrl": "",
           "images": []
@@ -183,41 +355,69 @@
       "name": "Bebidas",
       "items": [
         {
-          "id": "item-agua-jamaica",
-          "name": "Agua de Jamaica",
-          "description": "Preparada en casa, poco dulce.",
-          "price": 45,
+          "id": "item-limonada",
+          "name": "Limonada",
+          "description": "Limonada natural, mineral o preparada. Refill disponible.",
+          "price": 55,
           "available": true,
           "imageUrl": "",
           "images": []
         },
         {
-          "id": "item-agua-horchata",
-          "name": "Agua de Horchata",
-          "description": "Con canela molida al momento.",
-          "price": 45,
+          "id": "item-cerveza-nacional",
+          "name": "Cerveza Nacional",
+          "description": "Corona, Modelo, Victoria, Indio o Tecate. Bien helada.",
+          "price": 59,
           "available": true,
-          "imageUrl": "",
-          "images": []
+          "imageUrl": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=800&q=80"
+          ]
+        },
+        {
+          "id": "item-cerveza-importada",
+          "name": "Cerveza Importada",
+          "description": "Heineken, Stella Artois y más. Pregunta por la selección del día.",
+          "price": 79,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=80"
+          ]
         },
         {
           "id": "item-michelada",
-          "name": "Michelada Casa Milpa",
-          "description": "Cerveza clara, limón, salsa inglesa y sal de gusano en el borde.",
-          "price": 95,
+          "name": "Michelada",
+          "description": "Cerveza con limón, salsas, sal y chile en escarchado.",
+          "price": 89,
           "available": true,
           "imageUrl": "",
           "images": []
         },
         {
-          "id": "item-mezcal",
-          "name": "Mezcal Espadín (copa)",
-          "description": "Servido con rodajas de naranja y sal de gusano.",
-          "price": 120,
+          "id": "item-refresco",
+          "name": "Refresco",
+          "description": "Refresco de 355 ml o agua embotellada.",
+          "price": 39,
           "available": true,
           "imageUrl": "",
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "cat-postres",
+      "name": "Postres",
+      "items": [
+        {
+          "id": "item-brownie",
+          "name": "Brownie con Helado",
+          "description": "Brownie de chocolate tibio con helado de vainilla y jarabe de chocolate.",
+          "price": 99,
+          "available": true,
+          "imageUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
           "images": [
-            "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
           ]
         }
       ]

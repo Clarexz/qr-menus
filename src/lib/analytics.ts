@@ -25,11 +25,11 @@ export function getMockAnalytics(): MockAnalytics {
       { day: "Dom", views: 78 },
     ],
     topItems: [
-      { name: "Guacamole de Molcajete", views: 96 },
-      { name: "Tacos de Cochinita", views: 84 },
-      { name: "Agua de Jamaica", views: 71 },
-      { name: "Mole Negro", views: 58 },
-      { name: "Elote Callejero", views: 49 },
+      { name: "Alitas 10 pz", views: 96 },
+      { name: "Ribs & Wings", views: 84 },
+      { name: "Boneless 10 pz", views: 71 },
+      { name: "Martes de Alitas para Compartir", views: 58 },
+      { name: "Michelada", views: 49 },
     ],
   };
 }

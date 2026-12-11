@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-cream p-8 text-center">
-      <p className="font-display text-2xl text-ink">Casa Milpa</p>
+      <p className="font-display text-2xl text-ink">Soldier Wings</p>
       <div className="mt-1 flex flex-col gap-2 sm:flex-row">
         <Link
           href="/menu"

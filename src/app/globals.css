@@ -3,25 +3,37 @@
 @tailwind utilities;
 
 :root {
-  /* ——— Tokens del sistema de diseño existente (dashboard, layout) ——— */
-  --milpa-cream: #fbf3e7;
-  --milpa-card: #fffaf2;
-  --milpa-ink: #2a1f1a;
-  --milpa-ink-soft: #5c4c40;
-  --milpa-terracotta: #9c4221;
-  --milpa-terracotta-dark: #7a3219;
-  --milpa-olive: #5b6b3f;
-  --milpa-line: #e7d9c4;
+  /* ——— Dashboard (claro, acentos naranja/oliva). Nombres --milpa-* se conservan ——— */
+  --milpa-cream: #f2f0e6;
+  --milpa-card: #fbfaf4;
+  --milpa-ink: #1a1d16;
+  --milpa-ink-soft: #4a4f3c;
+  --milpa-terracotta: #c2410c;
+  --milpa-terracotta-dark: #9a3412;
+  --milpa-olive: #4b5320;
+  --milpa-line: #d9d6c3;
 
-  /* ——— Tokens nuevos para /menu público ——— */
+  /* ——— Tokens tácticos para /menu público (tema oscuro) ——— */
+  --sw-bg: #0e100c;
+  --sw-bg-2: #141711;
+  --sw-card: #1a1d16;
+  --sw-line: #2a2e22;
+  --sw-text: #f4f1e8;
+  --sw-muted: #a3a893;
+  --sw-orange: #f97316;
+  --sw-olive: #4b5320;
+  --sw-olive-light: #7d8a3c;
+  --sw-hazard: #facc15;
+
+  /* Compat: lightbox y otros usan estos */
   --surface: #faf9f7;
   --ink: #1c1917;
   --ink-muted: #78716c;
   --separator: #e7e5e0;
 
-  /* Brand tokens: sobreescritos inline por cada página de menú */
-  --brand-primary: #7c2400;
-  --brand-accent: #c97d2e;
+  /* Brand tokens: sobreescritos inline por la página de menú */
+  --brand-primary: #f97316;
+  --brand-accent: #f97316;
 }
 
 body {
@@ -95,7 +107,29 @@ dialog[open]::backdrop {
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-display), Georgia, serif;
+    font-family: var(--font-display), Impact, "Arial Black", sans-serif;
+  }
+
+  .font-condensed {
+    font-family: var(--font-condensed), "Arial Narrow", sans-serif;
+  }
+
+  /* Retícula táctica sutil (ligera, solo CSS) */
+  .tactical-grid {
+    background-image:
+      linear-gradient(rgba(244, 241, 232, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 241, 232, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Camuflaje sutil con manchas radiales */
+  .camo {
+    background-image:
+      radial-gradient(ellipse 60px 34px at 12% 22%, rgba(75, 83, 32, 0.28), transparent 70%),
+      radial-gradient(ellipse 80px 40px at 68% 14%, rgba(75, 83, 32, 0.2), transparent 70%),
+      radial-gradient(ellipse 70px 46px at 40% 70%, rgba(75, 83, 32, 0.24), transparent 70%),
+      radial-gradient(ellipse 90px 36px at 88% 78%, rgba(20, 23, 17, 0.5), transparent 70%);
+    background-size: 220px 160px;
   }
 
   .text-balance {
@@ -109,5 +143,22 @@ dialog[open]::backdrop {
 
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Foco visible accesible */
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

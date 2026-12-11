@@ -36,7 +36,7 @@ export default function ItemCreateForm({ categories }: ItemCreateFormProps) {
         <input
           name="name"
           required
-          placeholder="Ej. Tacos al Pastor"
+          placeholder="Ej. Alitas 15 pz"
           className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-soft/40 focus:border-terracotta focus:outline-hidden"
         />
       </label>

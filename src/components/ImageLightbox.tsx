@@ -175,12 +175,12 @@ export default function ImageLightbox({
         {/* Panel inferior informativo y legible */}
         <div className="flex flex-col gap-1.5 p-4 sm:p-5 bg-[#1c1917] text-white">
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="font-display text-base sm:text-lg font-bold leading-tight truncate">
+            <h3 className="font-condensed text-lg sm:text-xl font-bold uppercase leading-tight tracking-wide truncate">
               {itemName}
             </h3>
             {typeof itemPrice === "number" && (
               <span
-                className="font-display text-base font-semibold shrink-0"
+                className="font-condensed text-xl font-bold shrink-0"
                 style={{ color: "var(--brand-accent, #c97d2e)" }}
               >
                 ${itemPrice.toLocaleString("es-MX")}

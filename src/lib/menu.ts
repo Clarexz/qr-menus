@@ -12,6 +12,8 @@ export type MenuItem = {
   imageUrl: string;
   /** Hasta 2 URLs de imagen para mostrar en el menú público */
   images: string[];
+  /** Etiqueta opcional visible en el menú público (p. ej. "🔥 Más pedido") */
+  badge?: string;
 };
 
 export type MenuCategory = {
@@ -31,12 +33,20 @@ export type MenuData = {
     coverImage: string;
     primaryColor: string;
     accentColor: string;
+    phone?: string;
+    instagram?: string;
+    /** Horario corto legible, p. ej. "Dom–Mié 12:00–23:00 · Jue–Sáb 12:00–00:00" */
+    hours?: string;
+    locations?: { name: string; address: string }[];
+    rating?: string;
+    /** Arsenal de salsas con nivel de picor 1-5 */
+    sauces?: { name: string; heat: number }[];
   };
   categories: MenuCategory[];
 };
 
 const MENU_PATH = path.join(process.cwd(), "data", "menu.json");
-const KV_KEY = "menu:casamilpa";
+const KV_KEY = "menu:soldierwings";
 
 function getRedisClient(): Redis | null {
   try {
@@ -83,13 +93,13 @@ export async function getMenu(): Promise<MenuData> {
     console.error("Error reading menu data:", error);
     return {
       business: {
-        name: "Casa Milpa",
-        tagline: "Cocina mexicana de raíz",
-        cuisineType: "Mexicana · Cocina de temporada",
+        name: "Soldier Wings",
+        tagline: "Alitas con disciplina de sabor",
+        cuisineType: "Wings · Bar & Grill · Reynosa",
         logoUrl: "",
         coverImage: "",
-        primaryColor: "#9C4221",
-        accentColor: "#5b6b3f",
+        primaryColor: "#F97316",
+        accentColor: "#4B5320",
       },
       categories: [],
     };

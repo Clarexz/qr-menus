@@ -2,6 +2,8 @@ import { getMenu } from "@/lib/menu";
 import BrandHero from "@/components/BrandHero";
 import CategoryNav from "@/components/CategoryNav";
 import CategorySection from "@/components/CategorySection";
+import SauceArsenal from "@/components/SauceArsenal";
+import MenuFooter from "@/components/MenuFooter";
 
 // force-dynamic garantiza que cada request lea el menu.json actualizado,
 // lo que hace posible el ciclo "editar en dashboard → reflejar en /menu" en vivo.
@@ -15,7 +17,7 @@ export default async function MenuPage() {
     // Los tokens de marca se inyectan como CSS custom properties solo
     // dentro de esta página, sin afectar al dashboard u otras rutas.
     <div
-      className="select-none"
+      className="min-h-screen select-none bg-sw-bg text-sw-text"
       style={
         {
           "--brand-primary": menu.business.primaryColor,
@@ -29,11 +31,14 @@ export default async function MenuPage() {
       <div className="pt-[380px]">
         <CategoryNav categories={visibleCategories} />
 
-        <main className="mx-auto max-w-2xl px-4 pb-20 pt-2">
+        <main className="mx-auto max-w-2xl px-4 pb-12 pt-2">
           {visibleCategories.map((category) => (
             <CategorySection key={category.id} category={category} />
           ))}
+          {menu.business.sauces && <SauceArsenal sauces={menu.business.sauces} />}
         </main>
+
+        <MenuFooter business={menu.business} />
       </div>
     </div>
   );
